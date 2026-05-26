@@ -1,0 +1,29 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/bookings/bookings"
+  ],
+  "window": {
+    "navigationBarTitleText": "沐爪宠物洗护",
+    "navigationBarBackgroundColor": "#2f6f5f",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#fbfaf7"
+  },
+  "tabBar": {
+    "color": "#66736f",
+    "selectedColor": "#2f6f5f",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "预约"
+      },
+      {
+        "pagePath": "pages/bookings/bookings",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

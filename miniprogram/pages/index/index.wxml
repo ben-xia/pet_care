@@ -1,0 +1,57 @@
+<view class="page">
+  <view class="hero">
+    <view class="hero-label">猫狗洗护 美容 护理</view>
+    <view class="hero-title">沐爪宠物洗护店</view>
+    <view class="hero-copy">透明流程、独立消毒、线上预约并支付定金，到店后由美容师确认服务细节。</view>
+    <view class="hero-actions">
+      <button class="btn-primary action" bindtap="submitBooking">立即预约</button>
+      <button class="btn-secondary action" bindtap="callShop">电话咨询</button>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">服务套餐</view>
+    <view class="package-list">
+      <block wx:for="{{packages}}" wx:key="id">
+        <view class="package-card {{index === selectedPackageIndex ? 'active' : ''}}" bindtap="onPackageChange" data-index="{{index}}">
+          <view class="package-name">{{item.name}}</view>
+          <view class="package-desc">{{item.description}}</view>
+          <view class="package-meta">
+            <text>展示价 ¥{{item.displayPriceCent / 100}}</text>
+            <text>定金 ¥{{item.depositCent / 100}}</text>
+            <text>{{item.durationMinutes}} 分钟</text>
+          </view>
+        </view>
+      </block>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">预约信息</view>
+    <view class="form-card">
+      <input class="field" placeholder="主人姓名" data-field="ownerName" bindinput="onInput" />
+      <input class="field" placeholder="联系电话" type="number" data-field="phone" bindinput="onInput" />
+      <picker mode="selector" range="{{petTypes}}" value="{{petTypeIndex}}" bindchange="onPetTypeChange">
+        <view class="field">{{petTypes[petTypeIndex]}}</view>
+      </picker>
+      <picker mode="date" bindchange="onDateChange">
+        <view class="field">{{form.bookingDate || '选择预约日期'}}</view>
+      </picker>
+      <picker mode="selector" range="{{timeSlots}}" value="{{timeSlotIndex}}" bindchange="onTimeSlotChange">
+        <view class="field">{{timeSlots[timeSlotIndex]}}</view>
+      </picker>
+      <textarea class="textarea" placeholder="备注：宠物年龄、体重、毛结、敏感情况等" data-field="note" bindinput="onInput" />
+      <button class="btn-primary submit" bindtap="submitBooking">提交预约并支付定金</button>
+    </view>
+  </view>
+
+  <view class="section dark">
+    <view class="section-title">护理流程</view>
+    <view class="steps">
+      <view class="step">01 到店检查</view>
+      <view class="step">02 分区清洁</view>
+      <view class="step">03 低噪吹干</view>
+      <view class="step">04 交付反馈</view>
+    </view>
+  </view>
+</view>

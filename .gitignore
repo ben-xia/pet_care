@@ -1,0 +1,15 @@
+.idea/
+.vscode/
+*.iml
+
+backend/target/
+backend/.mvn/
+
+admin-web/node_modules/
+admin-web/dist/
+
+miniprogram/miniprogram_npm/
+
+.env
+logs/
+uploads/

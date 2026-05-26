@@ -1,0 +1,15 @@
+[Unit]
+Description=Pet Care Backend
+After=network.target mysql.service
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/pet-care/backend
+EnvironmentFile=/opt/pet-care/backend/.env
+ExecStart=/usr/bin/java -jar /opt/pet-care/backend/pet-care-backend.jar
+Restart=always
+RestartSec=5
+User=root
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,37 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:petcare;MODE=MySQL;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+  flyway:
+    enabled: true
+
+app:
+  jwt:
+    secret: test-secret-test-secret-test-secret-test-secret
+    admin-expire-minutes: 60
+    mp-expire-minutes: 60
+  admin:
+    initial-username: admin
+    initial-password: Admin@123456
+  cors:
+    allowed-origins: http://localhost:49285
+  wechat:
+    app-id:
+    app-secret:
+  pay:
+    enabled: false
+    mch-id:
+    api-v3-key:
+    private-key-path:
+    merchant-serial-no:
+    notify-url:
+    refund-notify-url:
+    public-key-path:

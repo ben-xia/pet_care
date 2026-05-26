@@ -1,0 +1,20 @@
+<view class="page bookings-page">
+  <view class="title">我的预约</view>
+  <block wx:if="{{bookings.length}}">
+    <block wx:for="{{bookings}}" wx:key="id">
+      <view class="booking-card">
+        <view class="row">
+          <text class="name">{{item.servicePackage.name}}</text>
+          <text class="status">{{item.status}}</text>
+        </view>
+        <view class="meta">{{item.bookingDate}} {{item.timeSlot}}</view>
+        <view class="meta">{{item.petType}} · {{item.ownerName}} · {{item.phone}}</view>
+        <view class="actions">
+          <button wx:if="{{item.status === 'PENDING_PAYMENT'}}" size="mini" class="btn-primary" data-id="{{item.id}}" bindtap="pay">继续支付</button>
+          <button wx:if="{{item.status === 'PENDING_PAYMENT' || item.status === 'PAID'}}" size="mini" class="btn-secondary" data-id="{{item.id}}" bindtap="cancel">取消预约</button>
+        </view>
+      </view>
+    </block>
+  </block>
+  <view wx:else class="empty">暂无预约</view>
+</view>
